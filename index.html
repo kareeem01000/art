@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ارت وعد للإعلانات | يافطات ولوحات إعلانية</title>
+<meta name="description" content="ارت وعد للإعلانات - تصميم وتنفيذ يافطات المحلات واللوحات الإعلانية بأعلى جودة وتشطيبات راقية. واتساب 010228030570." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1014;
+  --bg-2:#14161c;
+  --card:#171a21;
+  --line:rgba(255,255,255,.09);
+  --text:#e9eaee;
+  --muted:#979ca8;
+  --brass:#c8a15c;
+  --brass-2:#d9b877;
+  --brass-soft:rgba(200,161,92,.12);
+  --shadow:0 30px 60px -30px rgba(0,0,0,.7);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.9;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:min(1160px,90%);margin:0 auto}
+::selection{background:var(--brass);color:#0e1014}
+
+/* شريط التقدم */
+#progress{position:fixed;top:0;right:0;left:0;height:2px;background:var(--brass);z-index:999;transform:scaleX(0);transform-origin:right;transition:transform .12s}
+
+/* شاشة تحميل */
+#preloader{position:fixed;inset:0;background:var(--bg);z-index:1000;display:grid;place-items:center;transition:opacity .6s}
+#preloader.hide{opacity:0;pointer-events:none}
+.pl-logo{font-size:30px;font-weight:900;letter-spacing:1px;color:var(--text)}
+.pl-logo i{color:var(--brass);font-style:normal}
+.pl-bar{width:190px;height:2px;background:rgba(255,255,255,.12);margin:22px auto 0;overflow:hidden;border-radius:2px}
+.pl-bar i{display:block;height:100%;background:var(--brass);animation:load 1.1s infinite;width:35%}
+@keyframes load{0%{margin-right:0}100%{margin-right:100%}}
+
+/* شريط علوي */
+.topbar{font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 0}
+.topbar .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.topbar a{color:var(--brass)}
+
+/* الهيدر */
+header.nav{position:sticky;top:0;z-index:200;background:rgba(14,16,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+header.nav.scrolled{background:rgba(14,16,20,.96);border-color:var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;padding:18px 0;transition:.3s}
+header.nav.scrolled .container{padding:11px 0}
+.logo{font-size:21px;font-weight:900;color:var(--text);letter-spacing:.5px}
+.logo i{color:var(--brass);font-style:normal}
+.nav nav{display:flex;gap:4px}
+.nav nav a{padding:9px 15px;border-radius:8px;font-weight:600;font-size:14.5px;color:var(--muted);transition:.2s}
+.nav nav a:hover{color:var(--text);background:var(--card)}
+.btn-wa{background:var(--brass);color:#0e1014;font-weight:800;padding:11px 20px;border-radius:8px;font-size:14.5px;transition:.2s}
+.btn-wa:hover{background:var(--brass-2)}
+.menu-btn{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
+
+/* هيرو */
+.hero{position:relative;padding:110px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 88% 8%,rgba(200,161,92,.10),transparent 42%),
+  radial-gradient(circle at 6% 94%,rgba(200,161,92,.06),transparent 40%)}
+.hero .container{position:relative;display:grid;grid-template-columns:1.05fr .9fr;gap:64px;align-items:center}
+.overline{font-size:12.5px;letter-spacing:3px;color:var(--brass);margin-bottom:20px}
+.hero h1{font-size:clamp(30px,4.6vw,54px);font-weight:900;line-height:1.3;margin-bottom:20px}
+.hero h1 span{color:var(--brass)}
+.hero .lead{color:var(--muted);font-size:17.5px;max-width:520px;margin-bottom:34px}
+.cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:8px;font-weight:700;font-size:15px}
+.btn-brass{background:var(--brass);color:#0e1014}
+.btn-brass:hover{background:var(--brass-2)}
+.btn-line{border:1px solid var(--line);color:var(--text)}
+.btn-line:hover{border-color:var(--brass);color:var(--brass)}
+.trust{display:flex;align-items:center;gap:14px;margin-top:32px;color:var(--muted);font-size:13.5px}
+.avatars{display:flex}
+.avatars span{width:38px;height:38px;border-radius:50%;background:var(--card);border:2px solid var(--bg);display:grid;place-items:center;color:var(--text);font-weight:700;font-size:13px;margin-inline-start:-9px}
+.avatars span:first-child{margin-inline-start:0}
+.avatars span:last-child{background:var(--brass);color:#0e1014}
+.trust .stars{color:var(--brass);letter-spacing:2px;font-size:15px}
+
+/* بطاقة الهيرو */
+.hero-visual{position:relative}
+.frame{border:1px solid var(--line);border-radius:4px;padding:14px;background:var(--bg-2)}
+.frame img{width:100%;height:380px;object-fit:cover;border-radius:2px}
+.caption{margin-top:18px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.caption b{color:var(--text);font-weight:700}
+.caption span{color:var(--brass)}
+.hero-badge{position:absolute;top:-14px;right:-8px;background:var(--brass);color:#0e1014;font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:4px;letter-spacing:.5px}
+
+/* البانر الرئيسي */
+.banner-main{border-block:1px solid var(--line)}
+.banner-main img{width:100%;display:block;height:auto;max-height:72vh;object-fit:cover}
+
+/* عناوين الأقسام */
+section{padding:96px 0}
+.sec-head{max-width:660px;margin:0 auto 54px;text-align:center}
+.sec-head .overline{margin-bottom:12px}
+.sec-head h2{font-size:clamp(26px,3.8vw,40px);font-weight:900;line-height:1.3}
+.sec-head h2 span{color:var(--brass)}
+.sec-head p{color:var(--muted);font-size:16.5px;margin-top:14px}
+.sec-head hr{width:56px;height:3px;background:var(--brass);border:none;margin:22px auto 0;border-radius:3px}
+
+/* خدمات */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px 28px;transition:.25s}
+.card:hover{border-color:rgba(200,161,92,.4);transform:translateY(-4px)}
+.card .num{font-size:13px;color:var(--brass);letter-spacing:1px;margin-bottom:14px}
+.card h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14.5px}
+.card .line{width:30px;height:2px;background:var(--brass);border:none;margin:16px 0 0}
+
+/* معرض */
+.filters{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:7px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit;font-size:13.5px}
+.filters button.active,.filters button:hover{color:var(--brass);border-color:var(--brass);background:var(--brass-soft)}
+.grid-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.work{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background-size:cover;background-position:center;cursor:pointer}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),transparent 55%);opacity:.9;transition:.25s}
+.work .lbl{position:absolute;bottom:0;right:0;left:0;padding:18px;z-index:2}
+.work .lbl b{display:block;color:#fff;font-weight:700;font-size:16.5px}
+.work .lbl span{color:#c7c9d2;font-size:12.5px}
+.work:hover::after{background:linear-gradient(to top,rgba(0,0,0,.88),transparent 60%)}
+.work.hide{display:none}
+
+/* خطوات */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:12px;padding:30px 24px;position:relative;transition:.25s}
+.step:hover{border-color:rgba(200,161,92,.4)}
+.step .n{counter-increment:s;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--brass);font-weight:800;margin-bottom:18px}
+.step .n::before{content:counter(s, arabic-indic)}
+.step h3{font-size:17.5px;font-weight:800;margin-bottom:7px}
+.step p{color:var(--muted);font-size:14px}
+
+/* لماذا */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px}
+.feat b{display:block;font-size:16.5px;margin-bottom:7px}
+.feat p{color:var(--muted);font-size:14px}
+.feat .mk{color:var(--brass);display:block;font-size:13px;margin-bottom:10px}
+
+/* عدادات */
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:30px;text-align:center}
+.counters .c b{display:block;font-size:clamp(32px,4.4vw,46px);font-weight:900;color:var(--brass)}
+.counters .c span{color:var(--muted);font-size:14px}
+
+/* آراء */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+.rev .stars{color:var(--brass);letter-spacing:2px;margin-bottom:12px;font-size:15px}
+.rev p{color:#cfd1d9;font-size:14.5px;margin-bottom:18px}
+.rev .who{display:flex;align-items:center;gap:12px}
+.rev .av{width:42px;height:42px;border-radius:50%;background:var(--brass);color:#0e1014;font-weight:800;display:grid;place-items:center}
+.rev .who b{display:block;font-size:14.5px;color:#fff}
+.rev .who span{color:var(--muted);font-size:13px}
+
+/* أسئلة */
+.faq{max-width:760px;margin:0 auto}
+.qa{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.qa button{width:100%;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;color:var(--text);font-size:16px;font-weight:700;font-family:inherit;text-align:right}
+.qa .plus{color:var(--brass);font-size:22px;line-height:1;transition:.3s}
+.qa.open .plus{transform:rotate(45deg)}
+.qa .ans{max-height:0;overflow:hidden;transition:.35s;padding:0 22px;color:var(--muted);font-size:14.5px}
+.qa.open .ans{max-height:200px;padding:0 22px 20px}
+
+/* شريط دعوة */
+.cta-band{border:1px solid var(--line);border-radius:16px;padding:56px 40px;text-align:center;background:var(--bg-2)}
+.cta-band h2{font-size:clamp(24px,3.6vw,34px);font-weight:900;margin-bottom:12px}
+.cta-band p{color:var(--muted);margin-bottom:28px;font-size:16px}
+.cta-band a{display:inline-flex;align-items:center;gap:9px;background:var(--brass);color:#0e1014;font-weight:800;padding:15px 30px;border-radius:8px;transition:.2s}
+.cta-band a:hover{background:var(--brass-2)}
+
+/* تواصل */
+.contact .boxes{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cbox{border:1px solid var(--line);border-radius:16px;padding:34px}
+.cbox h3{font-size:20px;font-weight:800;margin-bottom:22px}
+.item{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start}
+.item .i{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--brass);font-size:17px}
+.item .t b{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.item .t a{color:var(--brass);font-weight:700;font-size:18px}
+.item .t span{font-size:13.5px;color:var(--muted);display:block}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn-row a{padding:12px 22px;border-radius:8px;font-weight:700;display:inline-flex;gap:8px}
+.br-wa{background:#1faf59;color:#fff}.br-wa:hover{background:#25d366;color:#081}
+.br-call{background:var(--brass);color:#0e1014}.br-call:hover{background:var(--brass-2)}
+form .f{margin-bottom:15px}
+form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+form input,form textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px 15px;color:var(--text);font-family:inherit;font-size:14.5px;transition:.2s}
+form input:focus,form textarea:focus{outline:none;border-color:var(--brass)}
+form textarea{resize:vertical;min-height:90px}
+form button{width:100%;background:var(--brass);color:#0e1014;font-weight:800;border:none;padding:15px;border-radius:9px;font-family:inherit;font-size:15px;cursor:pointer}
+form button:hover{background:var(--brass-2)}
+.map{width:100%;height:100%;min-height:340px;border:0;border-radius:12px}
+
+/* فوتر */
+footer{border-top:1px solid var(--line);padding:46px 0 24px}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer p{color:var(--muted);font-size:14px;max-width:340px}
+footer h4{font-size:15px;margin-bottom:14px}
+footer ul{list-style:none}
+footer ul li{margin-bottom:9px}
+footer ul li a{color:var(--muted);font-size:14px;transition:.2s}
+footer ul li a:hover{color:var(--brass)}
+.cr{text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+.cr a{color:var(--brass)}
+
+/* طاير */
+.wa-float{position:fixed;bottom:24px;left:24px;z-index:300;width:56px;height:56px;border-radius:50%;background:#1faf59;display:grid;place-items:center;color:#fff;box-shadow:0 12px 28px rgba(31,175,89,.35)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+.wa-float:hover{background:#25d366}
+.to-top{position:fixed;bottom:24px;right:24px;z-index:300;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);color:var(--text);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;font-size:18px}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* لايت بوكس */
+.lightbox{position:fixed;inset:0;background:rgba(8,9,12,.95);display:none;place-items:center;z-index:400;padding:20px}
+.lightbox.show{display:grid}
+.lightbox img{max-width:90%;max-height:74vh;border-radius:8px}
+.lightbox .cap{text-align:center;margin-top:18px}
+.lightbox .cap b{color:#fff;font-size:19px;display:block}
+.lightbox .cap a{display:inline-block;margin-top:12px;background:var(--brass);color:#0e1014;font-weight:800;padding:12px 24px;border-radius:8px}
+.lightbox .x{position:absolute;top:20px;left:20px;color:#fff;font-size:32px;cursor:pointer;background:none;border:none}
+
+/* حركات */
+.anim{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.anim.show{opacity:1;transform:none}
+
+@media(max-width:880px){
+  .hero .container{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .contact .boxes{grid-template-columns:1fr}
+  footer .top{grid-template-columns:1fr}
+  .nav nav{display:none;position:absolute;top:100%;right:0;left:0;background:var(--bg);flex-direction:column;padding:12px;border-top:1px solid var(--line)}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:13px}
+  .menu-btn{display:block}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- شاشة تحميل -->
+<div id="preloader">
+  <div>
+    <div class="pl-logo">ارت <i>وعد</i> للإعلانات</div>
+    <div class="pl-bar"><i></i></div>
+  </div>
+</div>
+
+<!-- شريط علوي -->
+<div class="topbar">
+  <div class="container">
+    <div>العنبرى، 50 ش العباسية - أمام مشويات، أعلى معطم وكافى سوبريمو، القاهرة</div>
+    <div><a href="https://wa.me/201228030570" target="_blank">واتساب: 010228030570</a></div>
+  </div>
+</div>
+
+<!-- الهيدر -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#" class="logo">ارت <i>وعد</i> للإعلانات</a>
+    <nav id="menu">
+      <a href="#services">خدماتنا</a>
+      <a href="#gallery">أعمالنا</a>
+      <a href="#steps">خطوات العمل</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#faq">الأسئلة</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="btn-wa" href="https://wa.me/201228030570?text=مرحباً%20ارت%20وعد،%20أريد%20استفسار" target="_blank">اطلب واتساب</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<!-- هيرو -->
+<section class="hero">
+  <div class="container">
+    <div>
+      <div class="overline">ART WA'AD FOR ADVERTISING</div>
+      <h1>نصنع يافطاتٍ تطبع <span>محلّك في ذاكرة</span> كل عميل</h1>
+      <p class="lead">تصميم وتنفيذ يافطات المحلات واللوحات الإعلانية بأجود الخامات وتشطيباتٍ راقية تناسب هوية علامتك، وتجعل محلك مميزاً من أول نظرة.</p>
+      <div class="cta">
+        <a class="btn btn-brass" href="https://wa.me/201228030570?text=مرحباً%20ارت%20وعد،%20أريد%20تجهيز%20يافطة%20محل" target="_blank">ابدأ مشوارك معنا</a>
+        <a class="btn btn-line" href="#gallery">شاهد أعمالنا</a>
+      </div>
+      <div class="trust">
+        <div class="avatars"><span>م</span><span>أ</span><span>س</span><span>+</span></div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div>ثقة أكثر من 1000 عميل</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="hero-badge">من أعمالنا</span>
+      <div class="frame">
+        <img src="assets/s2.jpg" alt="يافطة من أعمال ارت وعد">
+      </div>
+      <div class="caption">
+        <b>كلادنج وحروف بارزة</b>
+        <span>تنفيذ حسب الطلب</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- البانر الرئيسي -->
+<div class="banner-main">
+  <img src="assets/banner.jpg" alt="بانر ارت وعد للإعلانات">
+</div>
+
+<!-- الخدمات -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head anim">
+      <div class="overline">خدماتنا</div>
+      <h2>كل ما يحتاجه محلك من <span>دعاية وإعلان</span></h2>
+      <p>تنفيذ متقن بخاماتٍ مختارة بعناية</p>
+      <hr>
+    </div>
+    <div class="cards">
+      <div class="card anim"><div class="num">01</div><h3>يافطات المحلات</h3><p>يافطات خارجية وداخلية بأشكال وأحجام مختلفة تناسب كل الأنشطة التجارية.</p><hr class="line"></div>
+      <div class="card anim"><div class="num">02</div><h3>يافطات مضيئة LED</h3><p>إضاءة متوازنة تجعل محلك واضحاً ليلاً ونهاراً.</p><hr class="line"></div>
+      <div class="card anim"><div class="num">03</div><h3>واجهات وكلادنج</h3><p>تغليف واجهات كامل بتشطيب عصري يمنح محلك مظهراً راقياً.</p><hr class="line"></div>
+      <div class="card anim"><div class="num">04</div><h3>حروف بارزة 3D</h3><p>حروف أكريليك ومعدنية مجسمة بتشطيبات فاخرة.</p><hr class="line"></div>
+      <div class="card anim"><div class="num">05</div><h3>مطبوعة وإعلانات</h3><p>بنرات وليافطات تجارية وكل مستلزمات الدعاية.</p><hr class="line"></div>
+      <div class="card anim"><div class="num">06</div><h3>هوية بصرية</h3><p>شعار وهوية متكاملة تجعل محلك مميزاً بين المنافسين.</p><hr class="line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- المعرض -->
+<section id="gallery" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="sec-head anim">
+      <div class="overline">معرض الأعمال</div>
+      <h2>نماذج من <span>أعمالنا</span></h2>
+      <p>اضغط أي عمل لتكبيره</p>
+      <hr>
+    </div>
+    <div class="filters anim">
+      <button class="active" data-f="all">الكل</button>
+      <button data-f="كلادنج">كلادنج</button>
+      <button data-f="حروف 3D">حروف 3D</button>
+      <button data-f="مضيئة">مضيئة</button>
+      <button data-f="أكريليك">أكريليك</button>
+      <button data-f="واجهات">واجهات</button>
+      <button data-f="صندوق إضاءة">صندوق إضاءة</button>
+      <button data-f="محلات">محلات</button>
+    </div>
+    <div class="grid-g">
+      <div class="work anim" style="background-image:url('assets/s1.jpg')" data-cat="محلات" data-title="لافتة SEVEN"><div class="lbl"><b>SEVEN</b><span>محل ملابس رجالية</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s2.jpg')" data-cat="كلادنج" data-title="كلادينج وحروف بارزة"><div class="lbl"><b>كلادينج خشبي</b><span>لافتات مضيئة</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s3.jpg')" data-cat="مضيئة" data-title="لافتة حمراء"><div class="lbl"><b>لافتة حمراء</b><span>خط أبيض واضح</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s4.jpg')" data-cat="مضيئة" data-title="يافطة مضيئة عربية"><div class="lbl"><b>يافطة عربية</b><span>إضاءة مميزة</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s5.jpg')" data-cat="مضيئة" data-title="يافطة DR. PROTECT"><div class="lbl"><b>DR. PROTECT</b><span>يافطة مضيئة</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s6.jpg')" data-cat="واجهات" data-title="واجهات عرض مضاءة"><div class="lbl"><b>واجهات عرض</b><span>إضاءة قوية</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s7.jpg')" data-cat="كلادنج" data-title="واجهة كلادينج"><div class="lbl"><b>واجهة كلادينج</b><span>حروف مجسمة مضيئة</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s8.jpg')" data-cat="أكريليك" data-title="يافطة أكريليك"><div class="lbl"><b>أكريليك بارز</b><span>حروف مجسمة</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s9.jpg')" data-cat="حروف 3D" data-title="حروف بارزة 3D"><div class="lbl"><b>حروف 3D مضيئة</b><span>حروف بارزة</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s10.jpg')" data-cat="حروف 3D" data-title="خشب وحروف 3D"><div class="lbl"><b>خشب بحروف 3D</b><span>LED مضيئة</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s11.jpg')" data-cat="كلادنج" data-title="كلادينج أكريليك"><div class="lbl"><b>كلادينج</b><span>حروف أكريليك</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s12.jpg')" data-cat="كلادنج" data-title="كلادينج مضيء"><div class="lbl"><b>كلادينج مضيء</b><span>حروف بارزة</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s13.jpg')" data-cat="صندوق إضاءة" data-title="يافطة دائرية مضيئة"><div class="lbl"><b>يافطة دائرية</b><span>Round Light Box</span></div></div>
+      <div class="work anim" style="background-image:url('assets/s14.jpg')" data-cat="كلادنج" data-title="واجهة كلادينج"><div class="lbl"><b>واجهة كلادينج</b><span>حروف أكريليك مضيئة</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- خطوات -->
+<section id="steps">
+  <div class="container">
+    <div class="sec-head anim">
+      <div class="overline">خطوات العمل</div>
+      <h2>طريقٌ واضح <span>من الفكرة إلى التركيب</span></h2>
+      <hr>
+    </div>
+    <div class="steps">
+      <div class="step anim"><div class="n"></div><h3>الاستشارة</h3><p>تواصل معنا واتساب لنفهم فكرة محلك وأهدافك.</p></div>
+      <div class="step anim"><div class="n"></div><h3>التصميم</h3><p>نعدّ لك مقترحاتٍ تصميمية تختار منها الأنسب.</p></div>
+      <div class="step anim"><div class="n"></div><h3>التنفيذ</h3><p>ننفذ بأجود الخامات وأعلى دقة في ورشتنا.</p></div>
+      <div class="step anim"><div class="n"></div><h3>التركيب</h3><p>فريق متخصص يركّب يافطتك جاهزة للعمل.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- لماذا -->
+<section id="why" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="sec-head anim">
+      <div class="overline">لماذا نحن</div>
+      <h2>الاهتمام بالتفاصيل <span>هو ما يميّزنا</span></h2>
+      <hr>
+    </div>
+    <div class="feats">
+      <div class="feat anim"><span class="mk">خامة مدروسة</span><b>جودة عالية</b><p>خامات ممتازة وتشطيب يدوم.</p></div>
+      <div class="feat anim"><span class="mk">نظرٌ للسوق</span><b>تصميم مدروس</b><p>أفكار تجذب العميل.</p></div>
+      <div class="feat anim"><span class="mk">التزام بالوقت</span><b>سرعة بالتنفيذ</b><p>دقة في المواعيد.</p></div>
+      <div class="feat anim"><span class="mk">قيمة منصفة</span><b>أسعار تنافسية</b><p>أفضل سعر مقابل جودة.</p></div>
+      <div class="feat anim"><span class="mk">من البداية للنهاية</span><b>خدمة شاملة</b><p>قياس وتصميم وتنفيذ وتركيب.</p></div>
+      <div class="feat anim"><span class="mk">ثقة مستمرة</span><b>ضمان</b><p>ضمان على الشغل والخامات.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- عدادات -->
+<section class="counters">
+  <div class="container counters">
+    <div class="c anim"><b data-target="1000" data-suffix="+">0</b><span>عميل راضٍ</span></div>
+    <div class="c anim"><b data-target="10" data-suffix="+">0</b><span>سنوات خبرة</span></div>
+    <div class="c anim"><b data-target="2500" data-suffix="+">0</b><span>يافطة منفّذة</span></div>
+    <div class="c anim"><b data-target="24" data-suffix="/7">0</b><span>خدمة عملاء</span></div>
+  </div>
+</section>
+
+<!-- آراء -->
+<section id="reviews" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="sec-head anim">
+      <div class="overline">آراء العملاء</div>
+      <h2>كلام <span>عملائنا</span></h2>
+      <hr>
+    </div>
+    <div class="revs">
+      <div class="rev anim"><div class="stars">★★★★★</div><p>"اليافطة طلعت تحفة، العملاء بقوا يلاحظوا المحل من بعيد. شغل نظيف ومحترم."</p><div class="who"><div class="av">م</div><div><b>محمد</b><span>صاحب محل - العباسية</span></div></div></div>
+      <div class="rev anim"><div class="stars">★★★★★</div><p>"سرعة في التنفيذ وجودة عالية والتزام بالمواعيد. أنصح بيهم بشدة."</p><div class="who"><div class="av">أ</div><div><b>أحمد</b><span>صاحب كافيه</span></div></div></div>
+      <div class="rev anim"><div class="stars">★★★★★</div><p>"حروف 3D ليافطة المحل شكلها فخم جداً والإضاءة ممتازة. شكراً ارت وعد."</p><div class="who"><div class="av">س</div><div><b>سارة</b><span>صيدلية - مدينة نصر</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- أسئلة -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head anim">
+      <div class="overline">الأسئلة الشائعة</div>
+      <h2>أسئلة <span>قد تهمك</span></h2>
+      <hr>
+    </div>
+    <div class="faq anim">
+      <div class="qa"><button>ما هي أنواع اليافطات التي تنفّذونها؟<span class="plus">+</span></button><div class="ans">يافطات مضيئة LED، حروف بارزة 3D، واجهات وكلادنج، أكريليك، تصاميم دائرية، وكل أنواع الدعاية.</div></div>
+      <div class="qa"><button>كم يستغرق التنفيذ؟<span class="plus">+</span></button><div class="ans">حسب نوع الشغل، وغالباً ما بين يومين وخمسة أيام مع التركيب.</div></div>
+      <div class="qa"><button>هل توفّرون خدمة التركيب؟<span class="plus">+</span></button><div class="ans">نعم، نوفر القياس والتصميم والتنفيذ والتركيب في مكان المحل.</div></div>
+      <div class="qa"><button>هل هناك ضمان؟<span class="plus">+</span></button><div class="ans">نعم، يوجد ضمان على الخامات والتنفيذ ونراعي أي ملاحظة بعد التركيب.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- شريط دعوة -->
+<section>
+  <div class="container">
+    <div class="cta-band anim">
+      <h2>جاهزٌ لتظهر محلك بأفضل صورة؟</h2>
+      <p>كلّمنا واتساب واترك لنا الباقي</p>
+      <a href="https://wa.me/201228030570?text=مرحباً%20ارت%20وعد،%20أريد%20تجهيز%20يافطة" target="_blank">ابدأ المحادثة</a>
+    </div>
+  </div>
+</section>
+
+<!-- تواصل -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="sec-head anim">
+      <div class="overline">تواصل معنا</div>
+      <h2>يسعدنا لقاؤك <span>في أي وقت</span></h2>
+      <hr>
+    </div>
+    <div class="boxes">
+      <div class="cbox anim">
+        <h3>معلومات التواصل</h3>
+        <div class="item"><div class="i">✆</div><div class="t"><b>واتساب</b><a href="https://wa.me/201228030570">010228030570</a><span>رد سريع طوال اليوم</span></div></div>
+        <div class="item"><div class="i">☏</div><div class="t"><b>اتصال</b><a href="tel:010228030570">010228030570</a><span>من 9 صباحاً حتى 10 مساءً</span></div></div>
+        <div class="item"><div class="i">✦</div><div class="t"><b>العنوان</b><span>العنبرى، 50 ش العباسية - أمام مشويات، أعلى معطم وكافى سوبريمو، القاهرة</span></div></div>
+        <div class="btn-row">
+          <a class="br-wa" href="https://wa.me/201228030570" target="_blank">واتساب</a>
+          <a class="br-call" href="tel:010228030570">اتصال</a>
+        </div>
+      </div>
+      <div class="cbox anim">
+        <h3>أرسل طلبك</h3>
+        <form id="waForm">
+          <div class="f"><label>اسمك</label><input type="text" id="fName" required></div>
+          <div class="f"><label>رقم التليفون</label><input type="tel" id="fPhone" required></div>
+          <div class="f"><label>نوع اليافطة المطلوبة</label><textarea id="fMsg" placeholder="مثال: حروف 3D مضيئة لمطعم"></textarea></div>
+          <button type="submit">إرسال الطلب على واتساب</button>
+        </form>
+      </div>
+    </div>
+    <div class="anim" style="margin-top:26px;border:1px solid var(--line);border-radius:12px;overflow:hidden">
+      <iframe class="map" src="https://www.google.com/maps?q=30.0635078,31.2720249&z=18&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- فوتر -->
+<footer>
+  <div class="container">
+    <div class="top">
+      <div>
+        <a href="#" class="logo" style="font-size:19px">ارت <i>وعد</i> للإعلانات</a>
+        <p style="margin-top:12px">نصمم وننفّذ يافطات ولوحات إعلانية بأشكالٍ راقية وأعلى جودة. محلك يستحق الأفضل.</p>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#gallery">أعمالنا</a></li>
+          <li><a href="#steps">خطوات العمل</a></li>
+          <li><a href="#faq">الأسئلة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://wa.me/201228030570">واتساب: 010228030570</a></li>
+          <li><a href="tel:010228030570">اتصال: 010228030570</a></li>
+          <li><a href="https://maps.app.goo.gl/ViuSbc7for1oBTuD6" target="_blank">العنبرى، 50 ش العباسية</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cr">© 2026 ارت وعد للإعلانات — جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<!-- طاير -->
+<a class="wa-float" href="https://wa.me/201228030570?text=مرحباً%20ارت%20وعد،%20أريد%20تجهيز%20يافطة" target="_blank" title="تواصل واتساب">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.9L4 29l8.3-1.6c1.2.4 2.4.6 3.7.6 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.5c-1.7 0-3.4-.5-4.8-1.4l-.3-.2-5 1 1-4.8-.2-.4c-1.1-1.5-1.6-3.2-1.6-5 0-5 4.4-9 10-9s10 4 10 9-4.4 9-9.1 9.5zM22 18l-2.1-1c-.3-.2-.8-.2-1.1.1l-.6.7c-.2.3-.6.3-.9.1-1.1-.5-2.3-1.5-3-2.5-.2-.3-.2-.7.1-.9l.6-.7c.3-.3.3-.8.1-1.1L14.2 10c-.4-.7-1.3-.9-2-.5l-.8.4c-.5.2-.9.7-1 1.2C9.9 12.3 11 15.3 14.4 17.7c2.2 1.6 4 2.2 5.1 2.4.3.1.6 0 .9-.1l.9-.5c.7-.5.9-1.3.5-2z"/></svg>
+</a>
+<button class="to-top" id="toTop">↑</button>
+
+<!-- لايت بوكس -->
+<div class="lightbox" id="lightbox">
+  <button class="x" id="lbClose">×</button>
+  <div style="text-align:center">
+    <img id="lbImg" src="" alt="">
+    <div class="cap"><b id="lbTitle"></b><a id="lbWa" href="https://wa.me/201228030570?text=مرحباً%20ارت%20وعد،%20أريد%20يافطة%20مشابهة" target="_blank">أطلب يافطة مشابهة</a></div>
+  </div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('hide'),500);});
+
+const nav=document.getElementById('nav'),prog=document.getElementById('progress'),toTop=document.getElementById('toTop');
+function onScroll(){
+  const h=document.documentElement.scrollTop||document.body.scrollTop;
+  const max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  prog.style.transform='scaleX('+(h/max)+')';
+  nav.classList.toggle('scrolled',h>40);
+  toTop.classList.toggle('show',h>500);
+}
+window.addEventListener('scroll',onScroll);onScroll();
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+menuBtn.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+const cObs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const b=e.target.querySelector('b');const t=+b.dataset.target;const s=b.dataset.suffix||'';
+      let cur=0;const step=Math.max(1,Math.floor(t/60));
+      const iv=setInterval(()=>{cur+=step;if(cur>=t){cur=t;clearInterval(iv);}b.textContent=cur.toLocaleString('ar-EG')+s;},22);
+      cObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.counter').forEach(c=>{}); // handled below
+document.querySelectorAll('.counters .c').forEach(c=>cObs.observe(c));
+
+const fb=document.querySelectorAll('.filters button');
+fb.forEach(btn=>btn.addEventListener('click',()=>{
+  fb.forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const f=btn.dataset.f;
+  document.querySelectorAll('.work').forEach(w=>w.classList.toggle('hide',!(f==='all'||w.dataset.cat===f)));
+}));
+
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbTitle=document.getElementById('lbTitle');
+document.querySelectorAll('.work').forEach(w=>{
+  w.addEventListener('click',()=>{
+    lbImg.src=w.style.backgroundImage.slice(5,-2).replace(/['"]/g,'');
+    lbTitle.textContent=w.dataset.title;
+    lb.classList.add('show');
+  });
+});
+document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('show'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('show');});
+
+document.querySelectorAll('.qa button').forEach(b=>{
+  b.addEventListener('click',()=>b.parentElement.classList.toggle('open'));
+});
+
+document.getElementById('waForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fName').value;
+  const phone=document.getElementById('fPhone').value;
+  const msg=document.getElementById('fMsg').value;
+  const text=`مرحباً ارت وعد، اسمي ${name}، رقمي ${phone}. ${msg||'أريد استفسار عن يافطة'}`;
+  window.open('https://wa.me/201228030570?text='+encodeURIComponent(text),'_blank');
+});
+</script>
+</body>
+</html>
